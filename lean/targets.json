@@ -24,6 +24,30 @@
           "value": "该双射逐个固定增量向量解释经典停车函数计数因子的来源，并能还原圆周上每辆车的有序选择。"
         }
       },
+      "review": {
+        "boundary_cases": "The least size n = 1 is allowed, both endpoints of the increment range are included, and the scan considers offset zero and wraps around the circle.",
+        "correspondence": {
+          "conclusion": "A bijective function from the full ordered-pair fiber to length-n classical parking functions must agree pointwise with the specified vacancy-normalized anchor list.",
+          "correspondence": "An ordered pair in Lean has the paper’s anchor and second spot. Subtracting in ZMod enforces the increment, the actual run fixes the vacancy, and the cut sends normalized anchors to linear preference labels.",
+          "definitions": "Section 2 defines ordered circular preferences, car order and the vacancy of the completed run. Section 4 fixes increment data, and Section 1 describes the classical linear parking rule.",
+          "hypotheses": "Specialize to two choices, positive n, n + 1 circular spots and a clockwise increment in 1,…,n for each car. Quantify over all such vectors and all choices of the actual vacancy.",
+          "reviewer": "site-review-a5CxPgIJJuyt4mnO6m5TohiupRTIfy1t-jRY00PtkqI",
+          "scope": "The registered target is Open Problem 1 in the stated two-choice specialization. The canonical formula selects the recorded TrureTuring construction and establishes the structural refinement requested by the paper.",
+          "source_statement": "Section 5 Open Problem 1, printed and PDF page 4, asks for a bijective proof for d = 1 in Corollary 1 and a canonical bijection from each fixed-increment vacancy fiber to classical parking functions."
+        },
+        "dependencies": "The frozen target imports Mathlib. Section 2 and Theorem 2 identify the source domain, while the classical enumeration in Section 1 gives the numerical factorization from the bijection.",
+        "domains": "The models use n ordered cars, residues modulo n + 1 for the circle and natural numbers from 1 through n for the linear street.",
+        "evidence": {
+          "audit_sha256": "ff292eb020304f3d1783394c3652b90fa8240dacc411479de54a66cc97fc3717",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8148c5825f8eab60c64df58456cb990249d3551adf26fc1b6e81211145cfebc9"
+        },
+        "nonvacuity": "Theorem 2 gives positive fixed-increment fiber sizes, and the increasing preference list is a classical parking function for each positive length.",
+        "preparer": "site-publication-5c1845f194390afe717210479440674720d7f697",
+        "reviewer": "site-review-a5CxPgIJJuyt4mnO6m5TohiupRTIfy1t-jRY00PtkqI",
+        "source_sha256": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07",
+        "target_digest": "52617dc85e1a8f5de2646382e49fbef963230f5aa9eb3d50a74c0bb89d9d5efc"
+      },
       "source": {
         "authors": [
           "Asma Recioui",
@@ -36,7 +60,7 @@
         "revision": "5c1845f194390afe717210479440674720d7f697",
         "sha256": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52617dc85e1a8f5de2646382e49fbef963230f5aa9eb3d50a74c0bb89d9d5efc"
     }
   }

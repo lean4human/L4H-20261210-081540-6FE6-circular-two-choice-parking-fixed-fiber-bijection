@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $n$ cars arrive in order at $n+1$ spots arranged clockwise on a circle. Each car $i$ carries an ordered pair $(a_i,b_i)$ of distinct spots.",
+      "id": "circle-and-profiles",
+      "lean_fragment": "abbrev FixedFiberParking.Spot (n : Nat) := ZMod (n + 1)\n\ndef FixedFiberParking.Increment (n : Nat) := {k : Nat // 1 ≤ k ∧ k ≤ n}\n\nabbrev FixedFiberParking.Choices (n : Nat) :=\n  Fin n → FixedFiberParking.Spot n × FixedFiberParking.Spot n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It parks at its anchor $a_i$ if that spot is free. Otherwise it scans clockwise from $b_i$, checking $b_i$ first, and parks at the first free spot.",
+      "id": "ordered-parking-rule",
+      "lean_fragment": "if choices.1 ∈ occupied then FixedFiberParking.firstFree n occupied choices.2\n  else choices.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E(A)$ for the unique spot left empty by the preference profile $A=((a_i,b_i))_{i=1}^n$.",
+      "id": "actual-vacancy",
+      "lean_fragment": "let landings := FixedFiberParking.parkFrom (FixedFiberParking.actualStep n) [] (List.ofFn choices)\n  FixedFiberParking.firstFree n landings 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a vector $\\kappa=(k_1,\\ldots,k_n)$ with $1\\le k_i\\le n$ and a spot $j$. Let $C_\\kappa$ consist of the profiles with $b_i=a_i+k_i$ modulo $n+1$ for all $i$.",
+      "id": "increment-and-vacancy-fiber",
+      "lean_fragment": "(∀ i, ((choices i).2 - (choices i).1).val = (increments i).val) ∧\n    FixedFiberParking.actualVacancy n choices = j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical parking function of length $n$ is a list of $n$ preferences in $\\{1,\\ldots,n\\}$ for which the cars park in order on the linear street, each taking the first free spot at or after its preference.",
+      "id": "classical-codomain",
+      "lean_fragment": "{p : List Nat // p.length = n ∧\n    (∀ x ∈ p, 1 ≤ x ∧ x ≤ p.length) ∧\n    (∀ x ∈ FixedFiberParking.linearParkFrom [] p, 1 ≤ x ∧ x ≤ p.length)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the one-choice circular run with anchors $(a_i)$, let $u$ be the vacancy. Rotate each anchor by $j-u$, then read its clockwise displacement from $j$ as the least nonnegative residue modulo $n+1$. The map must produce a classical parking function and be bijective on every specified fiber.",
+      "id": "explicit-forward",
+      "lean_fragment": "let anchors := fun i => (choices i).1\n  let shift := j - FixedFiberParking.oneVacancy n anchors\n  (List.ofFn (fun i => anchors i + shift)).map (fun x => (x - j).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a uniform, explicit bijection between $\\{A\\in C_\\kappa:E(A)=j\\}$ and the classical parking functions of length $n$. Its inverse should recover each ordered pair in the profile.",
+      "id": "bijection-and-recovery",
+      "lean_fragment": "∃ forward : FixedFiberParking.Fiber n increments j → FixedFiberParking.ClassicalPF n,\n        Function.Bijective forward ∧\n          ∀ choices, (forward choices).val =\n            FixedFiberParking.forwardPreferences n j choices.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This gives a bijective proof of the factorization $(n+1)^{n-1}n^n$ for the profiles leaving $j$ empty, with $n^n$ choices of $\\kappa$.",
+      "id": "factorization-consequence",
+      "lean_fragment": "∀ (increments : Fin n → FixedFiberParking.Increment n)\n      (j : FixedFiberParking.Spot n),\n      ∃ forward : FixedFiberParking.Fiber n increments j → FixedFiberParking.ClassicalPF n,\n        Function.Bijective forward",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c1845f194390afe717210479440674720d7f697",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the forward map explicit by aligning the vacancy of the anchor-only run with the prescribed cut, then reading the anchor offsets. Bijectivity gives a unique full ordered two-choice profile for every classical parking function.",
+      "credit": "Asma Recioui, Hacène Belbachir and Abdelhakim Ait-Zai state Open Problem 1 and prove the underlying enumerative results in arXiv:2609.23607v1. The fixed TrureTuring declaration supplies the formal bijection and its inverse.",
+      "motivation": "The circular count factors into the classical parking-function count and the number of per-car increment vectors. Open Problem 1 asks for a canonical bijection that exhibits the classical factor inside each fixed-increment, fixed-vacancy fiber.",
+      "statement": "Let $n\\ge 1$ and let $n$ cars arrive in order at $n+1$ spots arranged clockwise on a circle. Each car $i$ carries an ordered pair $(a_i,b_i)$ of distinct spots. It parks at its anchor $a_i$ if that spot is free. Otherwise it scans clockwise from $b_i$, checking $b_i$ first, and parks at the first free spot. Write $E(A)$ for the unique spot left empty by the preference profile $A=((a_i,b_i))_{i=1}^n$.\n\nFix a vector $\\kappa=(k_1,\\ldots,k_n)$ with $1\\le k_i\\le n$ and a spot $j$. Let $C_\\kappa$ consist of the profiles with $b_i=a_i+k_i$ modulo $n+1$ for all $i$. Give a uniform, explicit bijection between $\\{A\\in C_\\kappa:E(A)=j\\}$ and the classical parking functions of length $n$. Its inverse should recover each ordered pair in the profile. This gives a bijective proof of the factorization $(n+1)^{n-1}n^n$ for the profiles leaving $j$ empty, with $n^n$ choices of $\\kappa$.",
+      "title": "A canonical bijection for circular two-choice parking with fixed increments and vacancy"
+    },
+    "zh": {
+      "contribution": "目标把首选序列的单选空位平移至指定切口，再按切口读取各首选车位的顺时针位移。所得映射须为双射，使每个经典停车函数都能唯一还原各车辆的有序双选配置。",
+      "credit": "Asma Recioui、Hacène Belbachir 与 Abdelhakim Ait-Zai 在 arXiv:2609.23607v1 提出开放问题 1 并证明相关计数。固定版本的 TrureTuring 声明给出形式化双射及其逆映射。",
+      "motivation": "圆周双选计数分解为经典停车函数数目与逐车增量向量数目的乘积。论文开放问题 1 要求在每个固定增量与空位的纤维内给出典范双射，直接解释经典计数因子。",
+      "statement": "设 $n\\ge 1$，$n$ 辆车依次进入一个有 $n+1$ 个车位的圆周，车位按顺时针排列。第 $i$ 辆车带有两个不同车位组成的有序对 $(a_i,b_i)$。若首选车位 $a_i$ 空闲，车辆就停在那里。否则从次选车位 $b_i$ 开始顺时针查找，先检查 $b_i$ 本身，再停进遇到的第一个空位。记 $E(A)$ 为偏好配置 $A=((a_i,b_i))_{i=1}^n$ 留下的唯一空位。\n\n固定增量向量 $\\kappa=(k_1,\\ldots,k_n)$，其中 $1\\le k_i\\le n$，并固定一个车位 $j$。令 $C_\\kappa$ 为满足每辆车的 $b_i\\equiv a_i+k_i\\pmod{n+1}$ 的所有配置。请在 $\\{A\\in C_\\kappa:E(A)=j\\}$ 与长度为 $n$ 的经典停车函数之间构造一个统一、显式的双射，其逆映射应能还原每辆车的有序选择。增量向量共有 $n^n$ 种，这一构造给出留下空位 $j$ 的配置总数 $(n+1)^{n-1}n^n$ 分解式的双射证明。",
+      "title": "固定增量和空位的圆周双选停车典范双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081540-6FE6-circular-two-choice-parking-fixed-fiber-bijection",
+  "review_scope": {
+    "boundary_cases": "The least size n = 1 is allowed, both endpoints of the increment range are included, and the scan considers offset zero and wraps around the circle.",
+    "correspondence": {
+      "conclusion": "A bijective function from the full ordered-pair fiber to length-n classical parking functions must agree pointwise with the specified vacancy-normalized anchor list.",
+      "correspondence": "An ordered pair in Lean has the paper’s anchor and second spot. Subtracting in ZMod enforces the increment, the actual run fixes the vacancy, and the cut sends normalized anchors to linear preference labels.",
+      "definitions": "Section 2 defines ordered circular preferences, car order and the vacancy of the completed run. Section 4 fixes increment data, and Section 1 describes the classical linear parking rule.",
+      "hypotheses": "Specialize to two choices, positive n, n + 1 circular spots and a clockwise increment in 1,…,n for each car. Quantify over all such vectors and all choices of the actual vacancy.",
+      "reviewer": "site-review-a5CxPgIJJuyt4mnO6m5TohiupRTIfy1t-jRY00PtkqI",
+      "scope": "The registered target is Open Problem 1 in the stated two-choice specialization. The canonical formula selects the recorded TrureTuring construction and establishes the structural refinement requested by the paper.",
+      "source_statement": "Section 5 Open Problem 1, printed and PDF page 4, asks for a bijective proof for d = 1 in Corollary 1 and a canonical bijection from each fixed-increment vacancy fiber to classical parking functions."
+    },
+    "dependencies": "The frozen target imports Mathlib. Section 2 and Theorem 2 identify the source domain, while the classical enumeration in Section 1 gives the numerical factorization from the bijection.",
+    "domains": "The models use n ordered cars, residues modulo n + 1 for the circle and natural numbers from 1 through n for the linear street.",
+    "nonvacuity": "Theorem 2 gives positive fixed-increment fiber sizes, and the increasing preference list is a classical parking function for each positive length.",
+    "preparer": "site-publication-5c1845f194390afe717210479440674720d7f697",
+    "reviewer": "site-review-a5CxPgIJJuyt4mnO6m5TohiupRTIfy1t-jRY00PtkqI",
+    "source_sha256": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07",
+    "target_digest": "52617dc85e1a8f5de2646382e49fbef963230f5aa9eb3d50a74c0bb89d9d5efc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Asma Recioui",
+      "Hacène Belbachir",
+      "Abdelhakim Ait-Zai"
+    ],
+    "locator": "arXiv:2609.23607v1, §5, Open Problem 1, printed p. 4 and PDF p. 4. The parking rule is Definition 2 on p. 2. Corollary 1 and Theorem 2 on p. 3 give the counts.",
+    "path": "README.md",
+    "prior_credit": "The authors prove the two-choice count and equidistribution at fixed increments in Corollary 1 and Theorem 2. TrureTuring proves bijectivity of the explicit fixed-fiber map in D5.S3.Combinatorics.CircularTwoChoiceParkingBijection.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "5c1845f194390afe717210479440674720d7f697",
+    "sha256": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07"
+  },
+  "source_digest": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07",
+  "sources": {
+    "README.md": {
+      "sha256": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-! The circular two-choice model with fixed increments and a fixed vacancy.\nThe circle uses residues modulo the number of spots. -/\n\nabbrev FixedFiberParking.Spot (n : Nat) := ZMod (n + 1)\n\ndef FixedFiberParking.Increment (n : Nat) := {k : Nat // 1 ≤ k ∧ k ≤ n}\n\nabbrev FixedFiberParking.Choices (n : Nat) :=\n  Fin n → FixedFiberParking.Spot n × FixedFiberParking.Spot n\n\ndef FixedFiberParking.orbit (n : Nat) (start : FixedFiberParking.Spot n) :\n    Fin (n + 1) ≃ FixedFiberParking.Spot n :=\n  (ZMod.finEquiv (n + 1)).toEquiv.trans (Equiv.addRight start)\n\ndef FixedFiberParking.freeOffsets (n : Nat)\n    (occupied : Finset (FixedFiberParking.Spot n))\n    (start : FixedFiberParking.Spot n) : Finset (Fin (n + 1)) :=\n  Finset.univ.filter fun r => FixedFiberParking.orbit n start r ∉ occupied\n\ndef FixedFiberParking.firstFreeOffset (n : Nat)\n    (occupied : Finset (FixedFiberParking.Spot n))\n    (start : FixedFiberParking.Spot n) : Fin (n + 1) :=\n  if h : (FixedFiberParking.freeOffsets n occupied start).Nonempty then\n    (FixedFiberParking.freeOffsets n occupied start).min' h\n  else 0\n\n/-- Scan clockwise starting with the given spot itself. -/\ndef FixedFiberParking.firstFree (n : Nat) (occupied : List (FixedFiberParking.Spot n))\n    (start : FixedFiberParking.Spot n) : FixedFiberParking.Spot n :=\n  FixedFiberParking.orbit n start\n    (FixedFiberParking.firstFreeOffset n occupied.toFinset start)\n\n/-- Try the anchor first, then scan from the second choice. -/\ndef FixedFiberParking.actualStep (n : Nat)\n    (occupied : List (FixedFiberParking.Spot n))\n    (choices : FixedFiberParking.Spot n × FixedFiberParking.Spot n) : FixedFiberParking.Spot n :=\n  if choices.1 ∈ occupied then FixedFiberParking.firstFree n occupied choices.2\n  else choices.1\n\ndef FixedFiberParking.oneStep (n : Nat) (occupied : List (FixedFiberParking.Spot n))\n    (anchor : FixedFiberParking.Spot n) : FixedFiberParking.Spot n :=\n  FixedFiberParking.firstFree n occupied anchor\n\ndef FixedFiberParking.parkFrom {n : Nat} {α : Type}\n    (step : List (FixedFiberParking.Spot n) → α → FixedFiberParking.Spot n)\n    (occupied : List (FixedFiberParking.Spot n)) : List α → List (FixedFiberParking.Spot n)\n  | [] => []\n  | p :: ps =>\n      let q := step occupied p\n      q :: FixedFiberParking.parkFrom step (q :: occupied) ps\n\ndef FixedFiberParking.actualVacancy (n : Nat) (choices : FixedFiberParking.Choices n) :\n    FixedFiberParking.Spot n :=\n  let landings := FixedFiberParking.parkFrom (FixedFiberParking.actualStep n) [] (List.ofFn choices)\n  FixedFiberParking.firstFree n landings 0\n\ndef FixedFiberParking.oneVacancy (n : Nat) (anchors : Fin n → FixedFiberParking.Spot n) :\n    FixedFiberParking.Spot n :=\n  let landings := FixedFiberParking.parkFrom (FixedFiberParking.oneStep n) [] (List.ofFn anchors)\n  FixedFiberParking.firstFree n landings 0\n\ndef FixedFiberParking.Fiber (n : Nat)\n    (increments : Fin n → FixedFiberParking.Increment n) (j : FixedFiberParking.Spot n) :=\n  {choices : FixedFiberParking.Choices n //\n    (∀ i, ((choices i).2 - (choices i).1).val = (increments i).val) ∧\n    FixedFiberParking.actualVacancy n choices = j}\n\ndef FixedFiberParking.linearSeek : Nat → List Nat → Nat → Nat\n  | 0, _, p => p\n  | fuel + 1, occupied, p =>\n      if p ∈ occupied then FixedFiberParking.linearSeek fuel occupied (p + 1) else p\n\ndef FixedFiberParking.linearStep (occupied : List Nat) (p : Nat) : Nat :=\n  FixedFiberParking.linearSeek occupied.length occupied p\n\ndef FixedFiberParking.linearParkFrom (occupied : List Nat) : List Nat → List Nat\n  | [] => []\n  | p :: ps =>\n      let q := FixedFiberParking.linearStep occupied p\n      q :: FixedFiberParking.linearParkFrom (q :: occupied) ps\n\n/-- The preference list and all its landing spots lie in the linear street. -/\ndef FixedFiberParking.ClassicalPF (n : Nat) :=\n  {p : List Nat // p.length = n ∧\n    (∀ x ∈ p, 1 ≤ x ∧ x ≤ p.length) ∧\n    (∀ x ∈ FixedFiberParking.linearParkFrom [] p, 1 ≤ x ∧ x ≤ p.length)}\n\n/-- Rotate the anchor-only run to vacancy j, then cut the circle there. -/\ndef FixedFiberParking.forwardPreferences (n : Nat) (j : FixedFiberParking.Spot n)\n    (choices : FixedFiberParking.Choices n) : List Nat :=\n  let anchors := fun i => (choices i).1\n  let shift := j - FixedFiberParking.oneVacancy n anchors\n  (List.ofFn (fun i => anchors i + shift)).map (fun x => (x - j).val)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat), 1 ≤ n →\n    ∀ (increments : Fin n → FixedFiberParking.Increment n)\n      (j : FixedFiberParking.Spot n),\n      ∃ forward : FixedFiberParking.Fiber n increments j → FixedFiberParking.ClassicalPF n,\n        Function.Bijective forward ∧\n          ∀ choices, (forward choices).val =\n            FixedFiberParking.forwardPreferences n j choices.val\n",
+    "state": "preparing",
+    "target_digest": "52617dc85e1a8f5de2646382e49fbef963230f5aa9eb3d50a74c0bb89d9d5efc"
+  },
+  "target_id": "proposition"
+}
