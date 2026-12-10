@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081540-6FE6-circular-two-choice-parking-fixed-fiber-bijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $n$ cars arrive in order at $n+1$ spots arranged clockwise on a circle. Each car $i$ carries an ordered pair $(a_i,b_i)$ of distinct spots. It parks at its anchor $a_i$ if that spot is free. Otherwise it scans clockwise from $b_i$, checking $b_i$ first, and parks at the first free spot. Write $E(A)$ for the unique spot left empty by the preference profile $A=((a_i,b_i))_{i=1}^n$.\n\nFix a vector $\\kappa=(k_1,\\ldots,k_n)$ with $1\\le k_i\\le n$ and a spot $j$. Let $C_\\kappa$ consist of the profiles with $b_i=a_i+k_i$ modulo $n+1$ for all $i$. Give a uniform, explicit bijection between $\\{A\\in C_\\kappa:E(A)=j\\}$ and the classical parking functions of length $n$. Its inverse should recover each ordered pair in the profile. This gives a bijective proof of the factorization $(n+1)^{n-1}n^n$ for the profiles leaving $j$ empty, with $n^n$ choices of $\\kappa$.",
+          "title": "A canonical bijection for circular two-choice parking with fixed increments and vacancy",
+          "value": "The bijection explains the classical factor one increment vector at a time and recovers the ordered choices for every car on the circle."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，$n$ 辆车依次进入一个有 $n+1$ 个车位的圆周，车位按顺时针排列。第 $i$ 辆车带有两个不同车位组成的有序对 $(a_i,b_i)$。若首选车位 $a_i$ 空闲，车辆就停在那里。否则从次选车位 $b_i$ 开始顺时针查找，先检查 $b_i$ 本身，再停进遇到的第一个空位。记 $E(A)$ 为偏好配置 $A=((a_i,b_i))_{i=1}^n$ 留下的唯一空位。\n\n固定增量向量 $\\kappa=(k_1,\\ldots,k_n)$，其中 $1\\le k_i\\le n$，并固定一个车位 $j$。令 $C_\\kappa$ 为满足每辆车的 $b_i\\equiv a_i+k_i\\pmod{n+1}$ 的所有配置。请在 $\\{A\\in C_\\kappa:E(A)=j\\}$ 与长度为 $n$ 的经典停车函数之间构造一个统一、显式的双射，其逆映射应能还原每辆车的有序选择。增量向量共有 $n^n$ 种，这一构造给出留下空位 $j$ 的配置总数 $(n+1)^{n-1}n^n$ 分解式的双射证明。",
+          "title": "固定增量和空位的圆周双选停车典范双射",
+          "value": "该双射逐个固定增量向量解释经典停车函数计数因子的来源，并能还原圆周上每辆车的有序选择。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Asma Recioui",
+          "Hacène Belbachir",
+          "Abdelhakim Ait-Zai"
+        ],
+        "locator": "arXiv:2609.23607v1, §5, Open Problem 1, printed p. 4 and PDF p. 4. The parking rule is Definition 2 on p. 2. Corollary 1 and Theorem 2 on p. 3 give the counts.",
+        "path": "README.md",
+        "prior_credit": "The authors prove the two-choice count and equidistribution at fixed increments in Corollary 1 and Theorem 2. TrureTuring proves bijectivity of the explicit fixed-fiber map in D5.S3.Combinatorics.CircularTwoChoiceParkingBijection.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "5c1845f194390afe717210479440674720d7f697",
+        "sha256": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07"
+      },
+      "state": "preparing",
+      "target_digest": "52617dc85e1a8f5de2646382e49fbef963230f5aa9eb3d50a74c0bb89d9d5efc"
+    }
+  }
 }
