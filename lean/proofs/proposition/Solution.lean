@@ -78,13 +78,44 @@ private def parkingFiberTransport (n : Nat) (increments : IncrementMatrix n) (j 
     funext i
     exact parkingChoice_eta (choices.val i)
 
+private theorem parkingLinearRuns (occupied preferences : List Nat) :
+    FixedFiberParking.linearParkFrom occupied preferences =
+      D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkFrom
+        occupied preferences := by
+  induction preferences generalizing occupied with
+  | nil => rfl
+  | cons p ps ih =>
+      have step_eq : FixedFiberParking.linearStep occupied p =
+          D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkStep occupied p := by
+        rfl
+      simp only [FixedFiberParking.linearParkFrom,
+        D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkFrom, step_eq, ih]
+
+/-- Identify the classical parking functions by their unchanged preference lists. -/
+private def parkingClassicalTransport (n : Nat) :
+    ClassicalPF n ≃ FixedFiberParking.ClassicalPF n where
+  toFun p := by
+    refine ⟨p.val, p.property.1, p.property.2.1, ?_⟩
+    rw [parkingLinearRuns]
+    simpa only [D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.spots]
+      using p.property.2.2
+  invFun p := by
+    refine ⟨p.val, p.property.1, p.property.2.1, ?_⟩
+    change ∀ x ∈ D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkFrom [] p.val,
+      1 ≤ x ∧ x ≤ p.val.length
+    rw [← parkingLinearRuns]
+    exact p.property.2.2
+  left_inv p := Subtype.ext rfl
+  right_inv p := Subtype.ext rfl
+
 theorem wishpool_solution : wishpool_target_prop := by
   intro n hn increments j
   let transport := parkingFiberTransport n increments j
   let upstream := fixedFiberEquiv n increments j
+  let classical := parkingClassicalTransport n
   have bijective : Function.Bijective upstream :=
     D5.S3.Combinatorics.CircularTwoChoiceParkingBijection.result n hn increments j
-  refine ⟨fun a => (upstream (transport a) : FixedFiberParking.ClassicalPF n),
-    bijective.comp transport.bijective, ?_⟩
+  refine ⟨fun a => classical (upstream (transport a)),
+    classical.bijective.comp (bijective.comp transport.bijective), ?_⟩
   intro a
   rfl
