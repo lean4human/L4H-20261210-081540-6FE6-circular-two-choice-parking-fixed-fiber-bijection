@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the circle has two spots and the only allowed increment is 1.",
+      "clause": "circle-and-profiles",
+      "conclusion": "The candidate input retains an entire ordered profile on exactly the circle of size n + 1.",
+      "definitions": "ZMod (n + 1) models the circle by residues. The pair preserves anchor and second spot in order.",
+      "dependencies": "The goal positivity guard appears at Target line 98 and the per-car distinctness condition follows from line 67 and the Increment subtype.",
+      "hypotheses": "The fiber requires a positive least residue of second minus anchor for each car, forcing the two spots to be distinct.",
+      "nonvacuity": "Every increment vector can be attached to any anchor vector before restricting the vacancy.",
+      "quantifiers": "Every natural car count with 1 ≤ n is quantified, and Fin n keeps each position in the arrival order.",
+      "scope_and_credit": "The domain is the s = 2, d = 1 case used by Recioui, Belbachir and Ait-Zai in Corollary 1 and Open Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An occupied second choice sends the scan to later offsets. Modular offsets include wraparound at the final label.",
+      "clause": "ordered-parking-rule",
+      "conclusion": "Offset zero implements trying the second spot itself, and the remaining offsets give the clockwise sweep.",
+      "definitions": "firstFree chooses the least free offset in Fin (n + 1), using addition from the scan origin as the clockwise order.",
+      "dependencies": "The branch uses orbit, freeOffsets, firstFreeOffset and firstFree at Target lines 13–33, and parkFrom at lines 46–52.",
+      "hypotheses": "The anchor is tried first. Only when occupied does the next scan begin at the second choice.",
+      "nonvacuity": "Fewer than n + 1 spots are occupied at every step, so a free offset exists and the fallback is unreachable.",
+      "quantifiers": "The rule is applied to every car in the list produced by List.ofFn, with the occupied list updated after each car.",
+      "scope_and_credit": "This is Definition 2 for two choices. The apparent repeat of the last choice is captured by one offset-zero test before positive offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the vacancy is the other spot relative to the sole car’s anchor.",
+      "clause": "actual-vacancy",
+      "conclusion": "After n fresh landings only one spot remains, so scanning from zero selects exactly the paper’s E(A).",
+      "definitions": "The landing list is obtained using the two-choice actualStep and vacancy selection scans the complement.",
+      "dependencies": "The uniqueness uses freshness at each actualStep, the length-preserving parkFrom recursion and the finite circle size.",
+      "hypotheses": "There are n cars and n + 1 spots. Each landing is fresh by the anchor test or the circular first-free scan.",
+      "nonvacuity": "For a fixed increment vector every anchor vector still yields a well-defined actual vacancy.",
+      "quantifiers": "The actual vacancy is computed after processing every car from the initially empty circle.",
+      "scope_and_credit": "The vacancy belongs to the paper’s actual two-choice run. The separately computed one-choice vacancy serves the chosen forward construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximal increment n has return gap one, and the minimal increment one is also admissible.",
+      "clause": "increment-and-vacancy-fiber",
+      "conclusion": "The fiber consists exactly of actual ordered profiles obeying all increments and leaving the prescribed spot empty.",
+      "definitions": "The first conjunct is membership in C_κ and the second conjunct is the paper’s condition E(A)=j.",
+      "dependencies": "Target lines 64–68 define the subtype, with Increment at line 8 supplying the positive gap and the upper bound.",
+      "hypotheses": "Each increment is in 1,…,n, so residue equality is equivalent to b_i = a_i + k_i in ZMod (n + 1).",
+      "nonvacuity": "Theorem 2 gives the positive size of every fiber. The paper’s rotation also transports any chosen anchor profile to any prescribed actual vacancy.",
+      "quantifiers": "For every positive n, the whole vector of increments and every circular spot j are quantified before the map is chosen.",
+      "scope_and_credit": "Section 4 defines C_κ and Theorem 2 counts its vacancy fibers. Open Problem 1 asks for a canonical map on each of those fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A preference of n succeeds only if that spot remains free when the car arrives. The zero-length case is outside the quantified goal.",
+      "clause": "classical-codomain",
+      "conclusion": "The preference and landing ranges together express successful parking of all cars on the street from 1 through n.",
+      "definitions": "Each linear step seeks the least free integer at or above the preference, with the occupied list feeding the next step.",
+      "dependencies": "The bounded linearSeek at Target lines 70–73 feeds linearStep and the recursive linearParkFrom at lines 75–82.",
+      "hypotheses": "With ℓ entries in the occupied list, at least one of ℓ + 1 consecutive candidates is free, so ℓ increments suffice.",
+      "nonvacuity": "The list 1,2,…,n is a classical parking function, since each of its preferences is free when tried.",
+      "quantifiers": "The list has exactly n entries. Both range conditions quantify over all entries of their respective lists.",
+      "scope_and_credit": "Section 1 supplies the classical object and its cardinality. The Lean codomain represents ordered preference lists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A normalized anchor at the cut would yield residue zero. The ClassicalPF condition requires positive output entries for every valid input.",
+      "clause": "explicit-forward",
+      "conclusion": "The normalized list must belong to ClassicalPF, and its values are prescribed in the last conjunct of the goal.",
+      "definitions": "The shift aligns the anchor-only vacancy u with j and the relative residue reads the shifted anchor from the cut.",
+      "dependencies": "Target lines 59–62 compute u by oneStep, and the final equality at lines 103–104 makes the prescribed normalization a proof obligation.",
+      "hypotheses": "The input is restricted by the actual two-choice vacancy. Computing u uses the auxiliary single-choice dynamics on its anchors.",
+      "nonvacuity": "At n = 1, the only anchor in the actual vacancy fiber is one step clockwise from j, and the classical output is the list [1].",
+      "quantifiers": "For every choice in each given fiber, a pointwise equality fixes the full ordered output list.",
+      "scope_and_credit": "Open Problem 1 asks for a canonical bijection. The specific normalization is the TrureTuring construction recorded by the fixed declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1, both the fiber and the classical list type have one member, so the inverse recovers the sole possible ordered pair.",
+      "clause": "bijection-and-recovery",
+      "conclusion": "Uniqueness of the full profile gives recovery of each ordered pair by evaluation at the car index. The fixed upstream equivalence supplies an explicit inverse.",
+      "definitions": "Function.Bijective means injective and surjective. Each classical list has exactly one fiber preimage, whose underlying data are all ordered pairs.",
+      "dependencies": "The conclusion uses the definitions of Fiber, ClassicalPF and forwardPreferences. The cited upstream endpoint gives bijectivity of its specified equivalence.",
+      "hypotheses": "The domain includes both the fixed increment and actual vacancy constraints. The codomain includes the classical parking success predicate.",
+      "nonvacuity": "Theorem 2 gives nonempty fibers and the classical list of distinct ascending preferences gives a nonempty codomain.",
+      "quantifiers": "The same theorem treats every positive size, admissible per-car increment vector and circular vacancy, with a map on each resulting fiber.",
+      "scope_and_credit": "The paper asks for the bijection in Open Problem 1. The formal bridge and the inverse laws are attributed to the fixed TrureTuring development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 there is one vector and the classical factor has exponent zero, giving one profile for each vacancy.",
+      "clause": "factorization-consequence",
+      "conclusion": "Summing the equal fiber sizes over n^n vectors gives the stated product. The registered Lean obligation is the bijection which explains that product.",
+      "definitions": "Each increment vector has n independently chosen entries from 1,…,n and indexes a disjoint vacancy fiber.",
+      "dependencies": "The advertised count uses the paper’s classical enumeration in addition to the bijectivity and the finite increment domain.",
+      "hypotheses": "Each profile determines one increment vector, and the classical enumeration quoted in Section 1 gives (n+1)^(n−1) lists per fiber.",
+      "nonvacuity": "Every vector gives a positive-size fiber, and all allowed profiles leaving j occur in the partition by their actual increment data.",
+      "quantifiers": "Fix j and range over every increment vector. The target supplies a bijection for each member of this indexing family.",
+      "scope_and_credit": "Corollary 1, Remark 1 and Corollary 2 supply the numerical factorization. Open Problem 1 asks for the canonical structural refinement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8148c5825f8eab60c64df58456cb990249d3551adf26fc1b6e81211145cfebc9",
+  "repository": "lean4human/L4H-20261210-081540-6FE6-circular-two-choice-parking-fixed-fiber-bijection",
+  "reviewer_operation": "site-review-a5CxPgIJJuyt4mnO6m5TohiupRTIfy1t-jRY00PtkqI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Open Problem 1 is the complete three-line request in Section 5 of arXiv:2609.23607v1. Corollary 1 and Remark 1 fix the two-choice specialization, and Theorem 2 identifies the domain for every matrix and vacancy. The frozen target retains the ordered preferences, the literal parking dynamics and the actual vacancy. It requires a bijective map to the full classical codomain and fixes the map pointwise by the stated normalization. Injectivity recovers each ordered pair and surjectivity covers every classical preference list. The product formula follows by summing over the increment classes using the classical count already stated in Section 1.",
+  "source_digest": "98a759af54cf4a37b485057fad92f3a4f5af997ad9ce08ff59497a39b65a5e07",
+  "target_id": "proposition"
+}
