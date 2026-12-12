@@ -78,6 +78,57 @@ private def parkingFiberTransport (n : Nat) (increments : IncrementMatrix n) (j 
     funext i
     exact parkingChoice_eta (choices.val i)
 
+/-- With enough fuel, the target scan returns the first unoccupied position. -/
+private theorem parkingSeekToFirstFree (occupied : List Nat) (q : Nat) (free : q ∉ occupied)
+    (fuel p : Nat) (lower : p ≤ q) (bound : q ≤ p + fuel)
+    (before : ∀ r, p ≤ r → r < q → r ∈ occupied) :
+    FixedFiberParking.linearSeek fuel occupied p = q := by
+  induction fuel generalizing p with
+  | zero =>
+      have hp : p = q := by omega
+      simpa only [FixedFiberParking.linearSeek] using hp
+  | succ fuel ih =>
+      by_cases hp : p = q
+      · subst p
+        simp only [FixedFiberParking.linearSeek, if_neg free]
+      · have hlt : p < q := by omega
+        rw [FixedFiberParking.linearSeek, if_pos (before p le_rfl hlt)]
+        exact ih (p + 1) (by omega) (by omega) (fun r hr => before r (by omega))
+
+open D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata
+  (parkStep parkStep_spec le_parkStep) in
+private theorem parkingLinearStep (occupied : List Nat) (p : Nat) :
+    FixedFiberParking.linearStep occupied p = parkStep occupied p := by
+  let q := parkStep occupied p
+  have spec := parkStep_spec occupied p
+  have free : q ∉ occupied := spec.1
+  have lower : p ≤ q := le_parkStep occupied p
+  have before : ∀ r, p ≤ r → r < q → r ∈ occupied := by
+    intro r hpr hrq
+    change r < parkStep occupied p at hrq
+    first
+    | exact spec.2 r hpr hrq
+    | exact spec.2.2 r hpr hrq
+    | grind
+    | have hoffset : p + (r - p) = r := by omega
+      have hlt : r - p < parkStep occupied p - p := by omega
+      rw [← hoffset]
+      grind
+    | exact?
+  -- Each position skipped by the scan consumes a distinct occupied slot.
+  have subset : Finset.Ico p q ⊆ occupied.toFinset := by
+    intro r hr
+    obtain ⟨hpr, hrq⟩ := Finset.mem_Ico.mp hr
+    exact List.mem_toFinset.mpr (before r hpr hrq)
+  have intervalCard : q - p ≤ occupied.toFinset.card := by
+    simpa using Finset.card_le_card subset
+  have occupiedCard : occupied.toFinset.card ≤ occupied.length := by
+    first
+    | exact List.toFinset_card_le occupied
+    | exact List.toFinset_card_le
+  have bound : q ≤ p + occupied.length := by omega
+  exact parkingSeekToFirstFree occupied q free occupied.length p lower bound before
+
 private theorem parkingLinearRuns (occupied preferences : List Nat) :
     FixedFiberParking.linearParkFrom occupied preferences =
       D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkFrom
@@ -85,11 +136,9 @@ private theorem parkingLinearRuns (occupied preferences : List Nat) :
   induction preferences generalizing occupied with
   | nil => rfl
   | cons p ps ih =>
-      have step_eq : FixedFiberParking.linearStep occupied p =
-          D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkStep occupied p := by
-        rfl
       simp only [FixedFiberParking.linearParkFrom,
-        D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkFrom, step_eq, ih]
+        D5.S0.Certificates.Combinatorics.UnitIntervalParkingFoata.parkFrom,
+        parkingLinearStep, ih]
 
 /-- Identify the classical parking functions by their unchanged preference lists. -/
 private def parkingClassicalTransport (n : Nat) :
